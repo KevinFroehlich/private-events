@@ -1,0 +1,38 @@
+<h1><%= @user.email %>'s Profile</h1>
+<div>Created Events:</div>
+<div>
+    <% @user.created_events.each do |event| %>
+    <div>
+        <%= event.event_date %>
+        <%= event.event_location %>
+        <%= form_with model: @attendance do |form| %>
+            <%= form.label :attendee_id, "Register a user for your Event:" %>
+
+            <%= form.collection_select :attendee_id, User.all.where.not(id: current_user.id).where.not(id:event.attendees.select(:id)), :id, :email,
+                prompt: "Choose a user" %>
+            <%= form.hidden_field :attended_event_id, value: event.id%>
+            <%= form.submit %>
+        <% end %>
+        <%= button_to "Edit your Event", edit_event_path(event)%>
+        <%= button_to "Delete your Event", event_path(event), method: :delete %>
+
+    </div>
+    <% end %><br>
+    <div>Attended Events:</div>
+    Past: <br>
+    <% @user.attended_events.past.each do |event| %>
+    <div>
+        <%= event.event_date %>
+        <%= event.event_location%>
+    </div>
+    <% end %>
+    Future:
+    <% @user.attended_events.future.each do |event| %>
+    <div>
+        <%= event.event_date %>
+        <%= event.event_location%>
+    </div>
+    <%= button_to "Uninvite yourself", attendance_path(@user.attendances.find_by(attended_event_id: event.id)), method: :delete%>
+    <% end %><br>
+    <%= link_to "back", events_path %>
+</div>

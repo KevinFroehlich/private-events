@@ -1,0 +1,13 @@
+<h1>Event Details:</h1>
+<div>
+    Event Location:
+    <%= @event.event_location %><br>
+    Event Date:
+    <%= @event.event_date %><br>
+    Event Attendees:
+
+    <% @event.attendees.each do |attendee| %>
+        <%= attendee.email %>
+    <% end %><br>
+    <%= link_to "back", events_path %>
+</div>

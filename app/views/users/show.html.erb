@@ -5,16 +5,36 @@
     <div>
         <%= event.event_date %>
         <%= event.event_location %>
-        <%= form_with model: @attendance do |form| %>
-            <%= form.label :attendee_id, "Register a user for your Event:" %>
-
-            <%= form.collection_select :attendee_id, User.all.where.not(id: current_user.id).where.not(id:event.attendees.select(:id)), :id, :email,
-                prompt: "Choose a user" %>
-            <%= form.hidden_field :attended_event_id, value: event.id%>
-            <%= form.submit %>
+        <% if event.status_private? %>
+        <div>
+            <%= form_with model: @attendance do |form| %>
+                <div>
+                    <%= form.label :attendee_id, "Register a user for your Event:" %>
+                    <%= form.collection_select :attendee_id, User.all.where.not(id: current_user.id).where.not(id:event.attendees.select(:id)), :id, :email,
+                        prompt: "Choose a user" %>
+                    <%= form.hidden_field :attended_event_id, value: event.id%>
+                </div>
+                <div>
+                    <%= form.submit %>
+                </div>
+            <% end %>
+        </div>
+            <%= form_with model: event do |form| %>
+                <div>
+                    <%= form.hidden_field :status, value: :public %>
+                    <%= form.submit "Make public" %>
+                </div>
+            <% end %>
+        <% else %>
+            <%= form_with model: event do |form| %>
+            <div>
+                <%= form.hidden_field :status, value: :private %>
+                <%= form.submit "Make private" %>
+            </div>
+            <% end %>
         <% end %>
-        <%= button_to "Edit your Event", edit_event_path(event)%>
-        <%= button_to "Delete your Event", event_path(event), method: :delete %>
+        <%= link_to "Edit your Event", edit_event_path(event)%>
+        <%= button_to "Delete your Event", event_path(event), method: :delete %><br><br>
 
     </div>
     <% end %><br>

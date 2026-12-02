@@ -5,6 +5,10 @@
     <%= form.date_field :event_date %><br><br>
     <%= form.label :event_location %>:<br>
     <%= form.text_field :event_location %><br><br>
+    <%= form.radio_button :status, "private" %>
+    <%= form.label :status, "Private Event" %>
+    <%= form.radio_button :status, "public" %>
+    <%= form.label :status, "Public Event" %>
 </div>
 <div>
     <%= form.submit %>

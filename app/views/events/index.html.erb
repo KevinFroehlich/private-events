@@ -1,27 +1,35 @@
 
-
-<% if user_signed_in? %>
-<%= link_to "Your Profile", user_path(current_user) %>
-<%= link_to "Create new Event", new_event_path %>
-<%= button_to "Sign out", destroy_user_session_path, method: :delete %>
-<% else %>
-<%= link_to "Sign in", new_user_session_path %>
-<%= link_to "Sign up", new_user_registration_path %>
-<% end %>
 <h1>Events:</h1>
-<% @events.each do |e|%>
-<div><% if user_signed_in? %>
-    <% if e.creator == current_user || e.attendee_ids.include?(current_user.id)%>
+<% @events.status_public.each do |e|%>
+<div>
     <%= e.event_date %>
     <%= e.event_location %>
     <%= link_to "More Info", e %>
-    <% if !current_user.attended_event_ids.include?(e.id) && e.creator != current_user %>
-        <%= form_with model:@attendance do |form| %>
-            <%= form.hidden_field :attended_event_id, value: e.id %>
-            <%= form.submit "Attend this event" %>
-        <% end %>
-    <% end %>
-    <% end %>
-    <% end %>
+    <% if user_signed_in? && !current_user.attended_event_ids.include?(e.id) && e.creator != current_user %>
+            <%= form_with model:@attendance do |form| %>
+                <%= form.hidden_field :attended_event_id, value: e.id %>
+                <%= form.submit "Attend this event" %>
+            <% end %>
+    <% end %>      
 </div>
+<% end %>
+
+<% if user_signed_in? %>
+<div>Private Events: </div>
+    <% @events.status_private.each do |e|%>
+    <div>
+            <% if e.creator == current_user || e.attendee_ids.include?(current_user.id)%>
+                <%= e.event_date %>
+                <%= e.event_location %>
+                <%= link_to "More Info", e %>
+                <% if !current_user.attended_event_ids.include?(e.id) && e.creator != current_user %>
+                    <%= form_with model:@attendance do |form| %>
+                        <%= form.hidden_field :attended_event_id, value: e.id %>
+                        <%= form.submit "Attend this event" %>
+                    <% end %>
+                <% end %>
+            <% end %>
+        
+    </div>
+    <% end %>
 <% end %>

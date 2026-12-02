@@ -39,7 +39,7 @@ class EventsController < ApplicationController
 
   private
   def event_params
-    params.expect(event: [ :event_date, :event_location, :creator_id ])
+    params.expect(event: [ :event_date, :event_location, :creator_id, :status ])
   end
 
   def set_event

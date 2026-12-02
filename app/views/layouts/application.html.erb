@@ -23,6 +23,14 @@
   </head>
 
   <body>
+    <% if user_signed_in? %>
+    <%= link_to "Your Profile", user_path(current_user) %>
+    <%= link_to "Create new Event", new_event_path %>
+    <%= button_to "Sign out", destroy_user_session_path, method: :delete %>
+    <% else %>
+    <%= link_to "Sign in", new_user_session_path %>
+    <%= link_to "Sign up", new_user_registration_path %>
+    <% end %>
      <% if flash[:notice] %>
       <p><%= flash[:notice] %></p>
     <% end %>
